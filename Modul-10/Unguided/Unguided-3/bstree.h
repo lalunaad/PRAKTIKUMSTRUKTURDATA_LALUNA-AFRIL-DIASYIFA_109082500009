@@ -23,7 +23,6 @@ int hitungJumlahNode(address root);
 int hitungTotalInfo(address root, int start = 0);
 int hitungKedalaman(address root, int start);
 
-// Alias penamaan alternatif
 inline void InOrder(address root) {
     printInorder(root);
 }

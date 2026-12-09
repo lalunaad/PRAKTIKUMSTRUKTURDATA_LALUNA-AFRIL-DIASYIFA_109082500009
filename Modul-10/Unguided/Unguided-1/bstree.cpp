@@ -21,7 +21,6 @@ void insertNode(address &root, infotype x) {
     } else if (x > root->info) {
         insertNode(root->right, x);
     }
-    // Jika x == root->info, tidak dimasukkan duplikat (sesuai output 1 - 2 - 3 - 4 - 5 - 6 - 7 -)
 }
 
 address findNode(infotype x, address root) {

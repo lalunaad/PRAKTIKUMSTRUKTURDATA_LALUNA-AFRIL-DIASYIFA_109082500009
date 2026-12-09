@@ -17,7 +17,6 @@ void insertNode(address &root, infotype x);
 address findNode(infotype x, address root);
 void printInorder(address root);
 
-// Alias agar pemanggilan InOrder(root) di main.cpp tetap berjalan
 inline void InOrder(address root) {
     printInorder(root);
 }
