@@ -2,11 +2,6 @@
 <p align="center">Laluna Afril Diasyifa - 109082500009</p>
 
 ## Dasar Teori
-isi dengan penjelasan dasar teori disertai referensi jurnal (gunakan kurung siku [] untuk pernyataan yang mengambil refernsi dari jurnal).
-contoh :
-Linked list atau yang disebut juga senarai berantai adalah Salah satu bentuk struktur data yang berisi kumpulan data yang tersusun secara sekuensial, saling bersambungan, dinamis, dan terbatas[1]. Linked list terdiri dari sejumlah node atau simpul yang dihubungkan secara linier dengan bantuan pointer.
-
-## Dasar Teori
 
 Struktur data dapat dibedakan menjadi struktur data linear (seperti *list*, *stack*, dan *queue*) serta struktur data non-linear[1]. *Tree* atau pohon termasuk struktur data non-linear yang direpresentasikan sebagai graf tak berarah, terhubung, dan tidak mengandung sirkuit[1][3]. Pada *tree* yang tidak kosong hanya terdapat satu *node* tanpa pendahulu yang disebut akar (*root*), sedangkan *node* lainnya hanya memiliki satu *node* pendahulu[3]. Karena sifat hierarkisnya, operasi pada *tree* umumnya diimplementasikan dengan fungsi rekursif dan *pointer* pada bahasa C++[2][3].
 
