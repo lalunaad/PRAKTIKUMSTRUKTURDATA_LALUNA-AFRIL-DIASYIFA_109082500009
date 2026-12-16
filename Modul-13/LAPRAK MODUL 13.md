@@ -1,5 +1,5 @@
 # <h1 align="center">Laporan Praktikum Modul 13 - MULTI LINKED LIST</h1>
-<p align="center">Laluna Afril Diasyifa</p>
+<p align="center">Laluna Afril Diasyifa - 109082500009</p>
 
 ## Dasar Teori
 Struktur data dinamis memungkinkan pengelolaan memori secara fleksibel saat program berjalan tanpa perlu menentukan kapasitas tetap sejak awal[1]. Dalam pemrograman berbasis pointer, elemen-elemen data dapat dirangkai melalui alamat memori sehingga relasi antar-simpul mudah dimodifikasi ketika terjadi penambahan atau penghapusan data[2]. Pendekatan ini umum diterapkan pada multi linked list untuk memodelkan hubungan bertingkat antara list induk dan list anak, serta pada circular linked list untuk membentuk rantai melingkar tanpa akhir NULL. Seluruh rancangan ADT (Abstract Data Type) pada praktikum ini diimplementasikan dalam bahasa C++ secara modular melalui pemisahan header (.h), implementasi fungsi/prosedur (.cpp), dan program utama (main.cpp).
@@ -121,7 +121,6 @@ void hapusListAnak(listAnak &LAnak);
 
 #endif
 ```
-penjelasan singkat guided 1
 
 ### 2. mll.cpp
 
@@ -1557,12 +1556,12 @@ int main()
 ### Output Unguided 1 :
 
 ##### Output 1
-![Screenshot Output Unguided 1_1](https://github.com/(username github kalian)/(nama repository github kalian)/blob/main/(path folder menyimpan screenshot output)/(nama file screenshot output).png)
-![Screenshot Output Unguided 1_2](https://github.com/(username github kalian)/(nama repository github kalian)/blob/main/(path folder menyimpan screenshot output)/(nama file screenshot output).png)
+![Screenshot Output Unguided 1_1](https://github.com/lalunaad/PRAKTIKUMSTRUKTURDATA_LALUNA-AFRIL-DIASYIFA_109082500009/blob/main/Modul-13/Output/ouput%201%20-%20modul%2013.png?raw=true)
+![Screenshot Output Unguided 1_2](https://github.com/lalunaad/PRAKTIKUMSTRUKTURDATA_LALUNA-AFRIL-DIASYIFA_109082500009/blob/main/Modul-13/Output/output%201(1)%20-%20modul%2013.png?raw=true)
 
 Program ini mewujudkan spesifikasi ADT pada `multilist.h` menggunakan struktur *multi linked list* dengan list induk dan list anak yang sama-sama menerapkan *doubly linked list*. Tiap simpul induk mengaitkan daftar anaknya sendiri melalui field `lanak`, sehingga operasi penyisipan dan penghapusan (*first*, *last*, *after*) dapat dijalankan pada level induk maupun anak. Penambahan dan penghapusan elemen anak diawali penelusuran induk memakai `findElm`, sementara pelepasan simpul induk selalu membersihkan seluruh list anaknya terlebih dahulu agar `delP` dan `delAll` membebaskan memori secara utuh tanpa *memory leak*. Pengujian di program utama mencakup penyisipan induk dan anak, pencarian, penghapusan anak, penghapusan induk, hingga `delAll`, dengan hasil yang mengonfirmasi bahwa seluruh elemen anak terhapus otomatis saat induknya dihapus.
 
-### 2. (isi dengan soal unguided 2)
+### 2. Bagian ini mengimplementasikan ADT Circular Linked List untuk menyimpan data mahasiswa (nama, nim, jenis_kelamin, ipk). Karena elemen terakhir selalu menunjuk kembali ke First, penelusuran list menggunakan First sebagai batas berhenti. Berikut adalah implementasi ringkas dari 11 operasi dasar yang disyaratkan: 
 ### 1. circularlist.h
 ```C++
 #ifndef CIRCULARLIST_H_INCLUDED
@@ -1857,21 +1856,13 @@ int main()
 ### Output Unguided 2 :
 
 ##### Output 1
-![Screenshot Output Unguided 2_1](https://github.com/(username github kalian)/(nama repository github kalian)/blob/main/(path folder menyimpan screenshot output)/(nama file screenshot output).png)
+![Screenshot Output Unguided 2_1](https://github.com/lalunaad/PRAKTIKUMSTRUKTURDATA_LALUNA-AFRIL-DIASYIFA_109082500009/blob/main/Modul-13/Output/output%202%20-%20modul%2013.png?raw=true)
 
-contoh :
-![Screenshot Output Unguided 2_1](https://github.com/DhimazHafizh/2311102151_Muhammad-Dhimas-Hafizh-Fathurrahman/blob/main/Pertemuan1_Modul1/Output-Unguided2-1.png)
-
-##### Output 2
-![Screenshot Output Unguided 2_2](https://github.com/(username github kalian)/(nama repository github kalian)/blob/main/(path folder menyimpan screenshot output)/(nama file screenshot output).png)
-
-penjelasan unguided 2
+Program ini merealisasikan ADT *circular linked list* guna mengelola catatan mahasiswa (nama, NIM, jenis kelamin, dan IPK), dengan simpul paling ujung yang senantiasa mengarah balik ke simpul `First` agar rantai membentuk siklus tertutup. Mekanisme `insertFirst` dan `insertLast` menelusuri list hingga ke simpul terakhir untuk memperbarui *pointer* `next` supaya tetap mengait ke `First`, sementara `insertAfter` cukup merangkai ulang tautan pada simpul acuan `Prec`. Proses pencarian pada `findElm` serta pencetakan pada `printInfo` memanfaatkan iterasi `do-while` yang berhenti tepat saat penunjuk berputar kembali ke `First`, dengan `findElm` mengembalikan `Nil` apabila NIM yang dicari tidak ada. Pada fungsi utama, skenario `insertFirst`, `insertLast`, `insertAfter`, dan `findElm` diuji menggunakan delapan data mahasiswa, kemudian hasilnya dicetak lewat `printInfo` sesuai urutan NIM.
 
 
 ## Kesimpulan
-...
+Praktikum Modul 13 menunjukkan bahwa *multi linked list* efektif memodelkan hubungan data bertingkat secara dinamis melalui penempatan list anak di dalam setiap simpul induk, di mana penghapusan simpul induk harus disertai pembersihan seluruh elemen anaknya terlebih dahulu agar tidak terjadi kebocoran memori. Sementara itu, *circular linked list* menghubungkan simpul terakhir kembali ke simpul pertama (`First`) membentuk siklus tertutup tanpa ujung `NULL`, sehingga operasi penyisipan, penghapusan, pencarian, maupun penelusurannya memerlukan pengaturan *pointer* serta kondisi berhenti saat penunjuk kembali ke elemen awal. Seluruh implementasi ADT dalam C++ yang dipisahkan ke dalam berkas `.h`, `.cpp`, dan `main.cpp` juga terbukti mempermudah pengelolaan dan pengujian program secara modular.
 
 ## Referensi
-[1] Triase. (2020). Diktat Edisi Revisi : STRUKTUR DATA. Medan: UNIVERSTAS ISLAM NEGERI SUMATERA UTARA MEDAN. 
-<br>[2] Indahyati, Uce., Rahmawati Yunianita. (2020). "BUKU AJAR ALGORITMA DAN PEMROGRAMAN DALAM BAHASA C++". Sidoarjo: Umsida Press. Diakses pada 10 Maret 2024 melalui https://doi.org/10.21070/2020/978-623-6833-67-4.
-<br>...
+[1] Laboratorium Informatika, Fakultas Informatika Telkom University. (2024). Modul 13: Multi Linked List, Praktikum Struktur Data. Bandung: Telkom University. 
